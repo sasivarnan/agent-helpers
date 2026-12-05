@@ -9,25 +9,29 @@ Copy this into the project workspace and fill it in before editing. Keep it with
 - **Job the product helps with**
 - **One outcome to prove**
 - **Verified starting state, fixture, and evidence**
-- **Next action the viewer can take**
+- **Closing action and prerequisites**
 
 ## Story and editing
 
-- **Required section order**
+- **Opening product title, audience, and product introduction**
+- **Required section order and target timestamp for the first visible result**
 - **Person in the walkthrough, their goal, and the decision they face**
-- **Technical context the viewer needs before the first action**
-- **Actions, results, and evidence to capture**
+- **Actions, results, and evidence to capture in the decisive sequence**
+- **Capture cuts, seeded data, or timing changes that affect interpretation**
+- **Technology to show, its role in the result, and the input-to-result flow**
 - **Visual reference, palette, and typography**
-- **Narration, pronunciation, pacing, and motion**
+- **Narrator or voice model, pronunciation, and delivery for the opener, technical line, and reveal**
 - **Smallest important label, connector, or proof to check in preflight**
 
 ## Delivery
 
 - **Destination, intended viewers, and access level**
+- **Authorization for publication or replacement of a hosted video, if requested**
 - **Maximum or target runtime**
-- **Frame size and caption format**
+- **Frame size, smallest intended playback size, and caption format**
 - **Editable source location and any branch requirement**
-- **Export and access checks needed before delivery**
+- **Export, closing-action, and access checks needed before delivery**
+- **Cold-viewer check for the product, observed result, relevant technology, and next action**
 
 ## Decisions
 
@@ -39,4 +43,4 @@ Record choices the user made, important assumptions, and approvals to carry forw
 | Visual direction |  | Approved / assumption / open | This video / reusable by user approval |
 | Narration and pacing |  | Approved / assumption / open | This video / reusable by user approval |
 | Evidence |  | Approved / assumption / open | This video / reusable by user approval |
-| Delivery |  | Approved / assumption / open | This video / reusable by user approval |
+| Delivery and publication |  | Approved / assumption / open | This video / reusable by user approval |
