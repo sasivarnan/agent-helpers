@@ -17,3 +17,5 @@ ln -s "$HOME/src/agent-helpers/skills/product-demo-video" "$HOME/.agents/skills/
 ```
 
 In a project, invoke `$product-demo-video` and describe the audience, app, and video destination. Pull updates in the shared checkout to update the linked skill. To share a project-specific copy with teammates, place the entire skill directory under that project's `.agents/skills/`.
+
+For a video you want to continue in another thread, keep a copy of the [video brief](skills/product-demo-video/references/video-brief.md) with the project and reference it alongside the skill.

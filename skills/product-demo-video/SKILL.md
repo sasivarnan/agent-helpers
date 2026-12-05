@@ -1,38 +1,46 @@
 ---
 name: product-demo-video
-description: Create or revise a software product film, live app walkthrough, launch demo, or hackathon submission video. Use when the user wants a polished, narrated demo that introduces the product, shows real interactions, and proves a product outcome.
+description: Create or revise a software product film, app walkthrough, launch demo, or submission video. Use when the user wants a narrated demo that introduces a product, shows real interactions, and proves an outcome.
 ---
 
 # Product demo video
 
-Make the viewer want to try the product. Before the walkthrough begins, they should know who it serves, what it helps them do, and why the person in the demo is about to take their first action.
+Show who the product serves, what it helps them do, and one outcome the viewer can verify. Make the next action easy to understand and try.
 
-## Verify the story in the app
+## Capture the brief
 
-- Start from the running build, the actual UI, and a verified sample workspace. Use repository source, tests, and fixtures to check technical claims. Record against the build the viewer will try when it is available.
-- Identify the intended audience, viewing destination, runtime limit, and the strongest result they can verify. Choose one main scenario that demonstrates the product's value. Build each demo beat around a real action, its expected result, and why the result matters.
-- Rehearse the complete path in an isolated profile using fictional or approved data. Check the starting state, the result of each click, and the final state. Use those observations to write the narration.
+- Start a [video brief](references/video-brief.md) in the project workspace, or read the existing one when revising. Record the product and build, audience, intended outcome, section order, runtime, destination and access, visual and voice choices, caption format, and source location. Record explicit choices as approved, inferred defaults as working assumptions, and missing decisions as open.
+- Mark each approved choice as scoped to this video or approved by the user for reuse across videos. Apply the latest explicit direction, then the project's approved brief, then any user-approved reusable preferences. Fill remaining details from the build, product materials, and reasonable production defaults. Ask only when a missing decision materially affects the outcome or authorization.
+- Update the brief when the user changes direction. Carry other approvals into the next cut. Provide the brief's location with the finished video so the user can take it into a new thread. Use authorized storage for private references and review links.
 
-## Plan the film
+## Verify and storyboard
 
-1. **Introduce the product.** Name it, explain who it is for, and give the audience a reason to use it. Describe the broader workflow before narrowing to the scenario shown in the demo.
-2. **Show a few features.** Use short, animated cards to establish the product's breadth. One concrete capability or benefit per card is enough.
-3. **Set up the person and situation.** Establish the person's goal, the relevant people or organizations, what has already happened, and the decision they face. For an interview demo, introduce the candidate, companies, roles, and feedback before the first click.
-4. **Walk through the app.** Show the action, the app response, and the result. For a graph-driven recommendation, open the live graph, follow the relationships that support it, and explain which part the graph computes and which part the application handles. Show a changed input and the resulting decision when the workflow supports it.
-5. **Close with one next action.** Put a compact tech stack slide before the close when it helps the audience understand how the product works or the brief calls for it. Describe shipped capabilities in user terms, including any first-run requirement for offline use.
+- Run the intended build with fictional or approved data. Check claims against the product, source, tests, or fixtures. Rehearse the complete sequence and record the starting state, each action, its result, and why that result matters. Choose one scenario that proves the main product outcome.
+- Follow the user's requested sequence. A useful default is **product introduction → capabilities → person and situation → walkthrough → optional tech stack → outro**. Start by naming the product, its audience, and the job it helps them do. A cold-open hook is a creative choice to make when it fits the brief.
+- For data-driven products, explain what goes in and how it creates the result before the walkthrough asks the viewer to make sense of it. For example, distinguish supplied records, observed activity, and test evidence in a graph-based product. Introduce major sections through both the narration and prominent on-screen headings.
+- Set up the person, their goal, and the decision in front of them. Give each action a visible response and show a changed input and new result when that proves the value. If a tech stack helps the audience or is requested, keep it concise and explain what each major component does. End with one next action.
+- Use ImageGen when available to make a small reference board before the full edit. Cover the opening, a technical explanation, the densest proof shot, and the outro. Use the approved type hierarchy, palette, and spacing throughout. Carry forward approved art direction on revisions. Keep the screen focused on short labels and readable evidence; give the explanation to the voice-over.
 
-Use ImageGen, when available, to explore the look before editing. Create a concept board or stills with a clear type hierarchy, restrained motion, and the product's visual language. Keep the chosen direction consistent across title cards, graphics, and transitions. Make the application viewport large enough to read at the expected viewing size.
+## Capture the right product surface
 
-## Record and edit
+| Product surface | What to capture |
+| --- | --- |
+| GUI | A continuous real take showing the relevant typing, pointer actions, and resulting state. Use a deterministic fixture or isolated profile when it helps reproduce the take. |
+| CLI | The command, working context, relevant output, and exit status from the selected build. Prefer shipped commands for common operations. Label an edited or reconstructed terminal shot as recorded output and preserve the meaning of the evidence. |
+| API | The actual request, response, and resulting state from a test account or fixture. Use safe sample data and keep credentials and private identifiers out of the capture. |
 
-- Capture a continuous take of the real app for the main walkthrough. Record real pointer movement, clicks, typing, scrolling, and app responses. Use deterministic fixtures and an automation script when they help reproduce the sequence. Keep the full action and its result visible through the edit.
-- Place highlights near the relevant control and short overlays where they leave the result readable. Hold meaningful state changes long enough to see them. Use illustrated material for context or art direction and app footage for interactions.
-- Write the voice-over in plain English and check the pronunciation of names and technical terms. Use a clear, permitted voice and level it consistently. Time the voice-over and captions to the visible action. Leave enough time for a first-time viewer to read any essential label.
-- Reuse the repository's video workflow if it exists. Remotion fits timed title cards, annotations, and captions. FFmpeg and ffprobe fit encoding and media checks. For revisions, carry prior approvals forward and re-record the portions affected by changes to the app or storyline.
+Use the [worked CLI example](references/cli-example.md) for a reference on recording evidence and timing a technical submission. Adapt it to the current product, including any real prerequisites viewers will need.
 
-## Check and deliver
+## Edit and preflight
 
-- Review the opening, the first interaction, the strongest result, and the closing in the exported video. A first-time viewer should be able to say what the product does, why the person acted, and what changed. Use a fresh viewer when available. Otherwise, review the cut from the audience's starting knowledge.
-- Check that the video plays, the narration and captions match the footage, the app is readable, the featured results match the current build, and the **encoded** duration meets the destination's cap. Check the exported audio and video streams with ffprobe and decode them with FFmpeg when those tools are available.
-- Keep the reproducible Remotion source or equivalent workflow in Git. Store raw footage, generated assets, and the rendered MP4 outside Git unless the user requests a different arrangement. Record the commands and inputs needed to reproduce the edit.
-- Share the final video through the authorized destination. Verify playback with the intended access level. For example, test a link intended for public judges in a signed-out session. Give the user the video link, useful timestamps, and the location of the workflow source.
+- Write a plain-language voice-over. Preview a short passage using the actual names and technical terms, then check pronunciation, rhythm, and level before producing the full narration. Use a permitted voice. Align narration, cues, and captions on the same timeline.
+- Use simple cuts and give a result time to register. Place highlights close to the control or evidence they explain. Use motion to follow a relationship, reveal a result, or show a state change. Adjust timing to the proof. A measured technical cut can start with roughly 0.3–0.5 seconds between related narration beats and 0.7–1.1 seconds at major chapter changes.
+- Preview the opening, the hardest evidence shot, and the smallest connector or label at the intended delivery size before the full render. Check a small-player preview too. Use rounded vector strokes for connectors, align straight edges to the pixel grid, and render graphics at higher resolution before scaling down when edges need smoothing. Keep badges, callouts, and captions clear of essential content.
+- Reuse the repository's renderer when available. Retake changed interactions or commands against the updated build, then verify the surrounding narration and timestamps. For a destination that supports selectable captions, a separate timed track plus an SRT is a useful default. Follow the brief for visibility and format.
+
+## Verify and deliver
+
+- Inspect the encoded video from the intended audience's starting knowledge. Check that the opening explains the product, the first action makes sense, the outcome matches the recorded evidence, and the outro gives a usable next step. Use a fresh viewer when available.
+- Check readability at the expected viewing sizes. Inspect the encoded proof and moving connectors for text overlap, clipping, jagged edges, or shimmer. Verify streams, audio, caption timing and default visibility, and the encoded duration against the delivery limit. Use ffprobe and a full FFmpeg decode when available.
+- Keep the reproducible edit source and instructions in the authorized location. Honor the requested repository or branch arrangement. Store raw footage, generated assets, and the rendered video outside Git by default. Record the build, capture commands, inputs, and rendering tools needed to reproduce the cut.
+- Deliver through the authorized destination and verify the intended access. A public submission link should work signed out. Keep private review copies restricted. Give the user the video, caption file if applicable, useful chapter timestamps, and the locations of the brief and editable source.
