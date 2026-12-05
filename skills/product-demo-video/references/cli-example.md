@@ -1,33 +1,28 @@
-# Worked example for a CLI product film
+# Fictional reference: Hoursheet
 
-Downstream Radar helps teams understand how HTTP API and Kafka event changes affect consumers. The main scenario follows an invoice field removal from a blocked check to a successful migration. This example shows how to put real terminal evidence on screen with a minimal visual treatment.
+Hoursheet is an imaginary CLI that helps payroll reviewers catch missing rates before exporting a timesheet. The entire example is below. The commands and output are illustrative capture records.
 
-## Story and appearance
+**Viewer decision.** Can Jamie send this timesheet to payroll? The first scan blocks export because one worker is missing a rate. Jamie adds the rate and reruns the same scan. The new result supports a claim about this timesheet passing the rate check.
 
-| Beat | What the viewer sees |
-| --- | --- |
-| Product introduction | Product name, audience, and the job of reviewing changes across services. |
-| Inputs and capabilities | How contract specifications, optional traces, and consumer tests feed the graph. A few short labels cover mapping, review, and rollout. |
-| Situation | Maya maintains Billing and wants to rename a field used by three consumers. She compares the current and proposed contract versions. |
-| Walkthrough | The check blocks the trial. The built-in explanation connects Ledger’s failing test to the observed path. After the consumers are updated, the check passes and the migration can proceed. |
-| Tech stack and close | A short explanation of the implementation, followed by the walkthrough command. |
+```text
+$ hoursheet review week.csv
+BLOCKED  Avery: hourly rate missing
+exit 1
 
-The reference board used a light ivory and blue palette, a clear type hierarchy, and one evidence panel. The voice-over explained the results while the screen showed short labels and relevant output. Smooth vector connectors and small highlights made the dependency path readable. The cut held the evidence long enough to read it and left a short pause at major chapter changes. These choices belong to the example brief. Apply any of them to a different product when they fit that brief.
+$ hoursheet set-rate week.csv --worker Avery --hourly 28
+UPDATED  Avery: hourly rate 28.00
+exit 0
 
-## Evidence to record
-
-Run the [current walkthrough](https://github.com/sasivarnan/downstream-radar/blob/main/demo/README.md#track-a-field-migration) against the build selected for the film. Record the inputs, commands, output, and expected exit status for the blocked and passing comparisons.
-
-For the proof shot, the shipped `explain` command reads consumer findings, observed paths, and test results from a saved comparison. From the walkthrough output directory:
-
-```sh
-downstream-radar explain history.rl --report trial.json
+$ hoursheet review week.csv
+READY  3 workers; all rates present
+exit 0
 ```
 
-Use the build's supported filters to focus on Ledger and the removed field when available. The proof is the actual Checkout → Billing → Ledger path and the recorded test result, which passed on the baseline and failed on the proposal. An edited terminal can show the relevant excerpt under a **Recorded CLI output** label. Keep the surrounding context in the capture so the result can be checked.
+| Beat | Screen | Voice-over |
+| --- | --- | --- |
+| Introduce | Hoursheet · review a payroll timesheet | “Hoursheet helps payroll reviewers spot incomplete timesheets before export.” |
+| Set up | Jamie · Friday payroll | “Jamie is checking this week’s file before sending it to payroll.” |
+| Prove | The failed scan, rate update, then the repeated scan | “Avery is missing a rate. Jamie adds it, then runs the same check. All three workers now have rates.” |
+| Close | Review a sample timesheet | “Try the check on a sample file.” |
 
-## Rendering and delivery
-
-The example drew the connectors as vector paths with rounded ends, rasterized the graphics at 3840 × 2160, and downsampled to a 1920 × 1080 delivery file. Check encoded frames at normal and small viewing sizes. Use whichever renderer supports this check in the current project.
-
-Verify the failed and passing states, chapter timing, final command, encoded duration, and caption track. A selectable English track and separate SRT fit the private review copy in this example. Take the destination and access level from the active brief.
+Show the same file and command before and after the rate change. Hold the failed row while it is explained, then show the new result. Preview the result and the smallest status label at the intended viewing size. The rate check establishes readiness for this validation step. In a real run, confirm any claims about payroll or export against further recorded evidence.
